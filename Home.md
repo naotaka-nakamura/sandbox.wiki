@@ -1,7 +1,6 @@
-graph LR
-  A[一般的な処理やステップ] --> B(開始・終了ノード)
-  B --> C((特殊な開始・終了、強調))
-  C --> D{条件分岐（Yes/No判定など）}
-  D --> E[[サブ処理や補助的な処理]]
-  E --> F[/入力/出力/]
-  F --> G[\入力/出力（逆方向）\]
+graph TD
+  start[開始] --> check{条件判定}
+  check -- Yes --> process1[処理1]
+  check -- No --> process2[処理2]
+  process1 -.-> note[補助的な説明]
+  process2 ==> finish[終了]
